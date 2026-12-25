@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>चन्देल स्टुडियो (Chandel Studio) | बुंदेली लोकगीत, राई नृत्य व लाइव स्टेज रिकॉर्डिंग</title>
+  <meta name="description" content="चन्देल स्टुडियो — बुंदेली लोकगीत, राई नृत्य और लाइव स्टेज प्रोग्राम की प्रोफेशनल वीडियो रिकॉर्डिंग, ऑडियो मिक्सिंग और वीडियो एडिटिंग।" />
+
+  <!-- Google Fonts: Hindi & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cosmic: {
+              bg: '#090a1a',
+              card: '#11132e',
+            },
+            brand: {
+              red: '#dc143c',
+              lime: '#ccff00',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', '"Poppins"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #090a1a;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(220, 20, 60, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(204, 255, 0, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(17, 19, 46, 0.9), #090a1a 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Active Category Filter Button */
+    .filter-btn.active {
+      background-color: #ccff00;
+      color: #090a1a;
+      border-color: #ccff00;
+      box-shadow: 0 0 18px rgba(204, 255, 0, 0.35);
+    }
+
+    /* Subtle Glow for Logo */
+    .logo-glow {
+      box-shadow: 0 0 0 2px rgba(204, 255, 0, 0.6), 0 0 16px rgba(220, 20, 60, 0.4);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-lime selection:text-cosmic-bg">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#090a1a]/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Exact Circular Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <img
+          src="chandellogo.png"
+          alt="चन्देल स्टुडियो लोगो"
+          onerror="this.src='https://placehold.co/96x96/11132e/ccff00?text=CS'"
+          class="h-11 w-11 sm:h-12 sm:w-12 rounded-full object-contain logo-glow transition-transform duration-300 group-hover:scale-105"
+        />
+        <span class="text-lg sm:text-xl font-extrabold tracking-wide">
+          <span class="text-[#ff2442]">चन्देल</span>
+          <span class="text-brand-lime">स्टुडियो</span>
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-200">
+        <a href="#home" class="hover:text-brand-lime transition-colors">मुख्य</a>
+        <a href="#videos" class="hover:text-brand-lime transition-colors">वीडियो</a>
+        <a href="#services" class="hover:text-brand-lime transition-colors">सेवाएं</a>
+        <a href="#booking" class="hover:text-brand-lime transition-colors">बुकिंग</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" aria-label="मेनू खोलें" class="inline-flex md:hidden items-center justify-center rounded-lg border border-white/15 bg-cosmic-card p-2 text-slate-100 hover:border-brand-lime hover:text-brand-lime transition">
+        <svg id="menu-open-icon" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-close-icon" class="hidden h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0d0f24] px-4 pb-4 pt-2">
+      <nav class="flex flex-col gap-1 text-base font-semibold">
+        <a href="#home" class="mobile-link rounded-lg px-4 py-2.5 hover:bg-white/10 hover:text-brand-lime">मुख्य</a>
+        <a href="#videos" class="mobile-link rounded-lg px-4 py-2.5 hover:bg-white/10 hover:text-brand-lime">वीडियो</a>
+        <a href="#services" class="mobile-link rounded-lg px-4 py-2.5 hover:bg-white/10 hover:text-brand-lime">सेवाएं</a>
+        <a href="#booking" class="mobile-link rounded-lg px-4 py-2.5 hover:bg-white/10 hover:text-brand-lime">बुकिंग</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. MAIN HERO BANNER (EXACT IMAGE, UNCROPPED, NO OVERLAY TEXT) -->
+    <section id="home" class="w-full bg-[#090a1a]">
+      <div class="mx-auto max-w-7xl">
+        <img
+          src="chandelheader.JPEG"
+          alt="चन्देल स्टुडियो मुख्य बैनर"
+          onerror="this.src='https://placehold.co/1280x420/11132e/ccff00?text=Chandel+Studio+Banner'"
+          style="width: 100%; height: auto; display: block;"
+        />
+      </div>
+    </section>
+
+    <!-- 3. COMPACT ACTION BAR BELOW THE BANNER -->
+    <section class="border-y border-white/10 bg-cosmic-card/90 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-white">
+            बुंदेली लोकगीत, <span class="text-brand-lime">राई नृत्य</span> और लाइव स्टेज रिकॉर्डिंग
+          </h1>
+          <p class="mt-1 text-sm text-slate-300">
+            चन्देल स्टुडियो — मड़ावरा, ललितपुर एवं संपूर्ण बुंदेलखंड में प्रीमियम वीडियो व ऑडियो प्रोडक्शन।
+          </p>
+        </div>
+
+        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <a href="#videos" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-red/30 transition hover:bg-red-700">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            वीडियो देखें
+          </a>
+          <a href="#booking" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-lime px-6 py-3 text-sm font-bold text-cosmic-bg shadow-lg shadow-brand-lime/25 transition hover:brightness-95">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            WhatsApp बुकिंग
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE YOUTUBE VIDEO GALLERY -->
+    <section id="videos" class="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <span class="inline-block rounded-full border border-brand-lime/40 bg-brand-lime/10 px-4 py-1 text-xs font-bold tracking-wider text-brand-lime">वीडियो गैलरी</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">हमारे ताज़ा <span class="text-brand-lime">YouTube वीडियो</span></h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3" role="tablist">
+          <button class="filter-btn active rounded-full border border-white/20 bg-cosmic-card px-5 py-2.5 text-sm font-bold transition" data-filter="all">सभी</button>
+          <button class="filter-btn rounded-full border border-white/20 bg-cosmic-card px-5 py-2.5 text-sm font-bold text-slate-200 hover:border-brand-lime transition" data-filter="lokgeet">बुंदेली लोकगीत</button>
+          <button class="filter-btn rounded-full border border-white/20 bg-cosmic-card px-5 py-2.5 text-sm font-bold text-slate-200 hover:border-brand-lime transition" data-filter="rai">राई नृत्य</button>
+          <button class="filter-btn rounded-full border border-white/20 bg-cosmic-card px-5 py-2.5 text-sm font-bold text-slate-200 hover:border-brand-lime transition" data-filter="live">लाइव स्टेज</button>
+        </div>
+
+        <!-- Video Grid (Replace VIDEO_ID_1 through VIDEO_ID_4 with real YouTube Video IDs) -->
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <!-- Video 1 -->
+          <article class="video-card overflow-hidden rounded-2xl border border-white/10 bg-cosmic-card shadow-xl transition hover:border-brand-lime/50" data-category="lokgeet">
+            <div class="relative aspect-video w-full bg-black">
+              <iframe
+                class="absolute inset-0 h-full w-full"
+                src="https://www.youtube.com/embed/fS9dDLK6Sus"                title="राधा ठाकुर का वायरल सॉन्ग तुम याद ना आया करो — Chandel Studio"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-5">
+              <span class="inline-block rounded-full bg-brand-red/20 px-3 py-0.5 text-xs font-bold text-[#ff4d6d]">बुंदेली लोकगीत</span>
+              <h3 class="mt-2 text-lg font-bold text-white">सुपरहिट बुंदेली लोकगीत — लाइव रिकॉर्डिंग</h3>
+              <p class="mt-1 text-xs text-slate-400">चन्देल स्टुडियो प्रेज़ेंट्स • फुल HD ऑडियो व वीडियो</p>
+            </div>
+          </article>
+
+          <!-- Video 2 -->
+          <article class="video-card overflow-hidden rounded-2xl border border-white/10 bg-cosmic-card shadow-xl transition hover:border-brand-lime/50" data-category="rai">
+            <div class="relative aspect-video w-full bg-black">
+              <iframe
+                class="absolute inset-0 h-full w-full"
+                src="https://www.youtube.com/embed/GOVhA1of6cg"                title="काहे को कर रये इशारे — रामप्रकाश तूफानी की जवाबी राई | Chandel Studio"                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-5">
+              <span class="inline-block rounded-full bg-brand-lime/15 px-3 py-0.5 text-xs font-bold text-brand-lime">राई नृत्य</span>
+              <h3 class="mt-2 text-lg font-bold text-white">धमाकेदार बुंदेली राई नृत्य — स्टेज प्रोग्राम</h3>
+              <p class="mt-1 text-xs text-slate-400">चन्देल स्टुडियो प्रेज़ेंट्स • मल्टी-कैमरा शूट</p>
+            </div>
+          </article>
+
+          <!-- Video 3 -->
+          <article class="video-card overflow-hidden rounded-2xl border border-white/10 bg-cosmic-card shadow-xl transition hover:border-brand-lime/50" data-category="live">
+            <div class="relative aspect-video w-full bg-black">
+              <iframe
+                class="absolute inset-0 h-full w-full"
+                src="https://www.youtube.com/embed/K1T43z-tBRY"
+                title="मोखा चरणन डाले रहियों — गायक अंकित परिहार | Chandel Studio"                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-5">
+              <span class="inline-block rounded-full bg-brand-red/20 px-3 py-0.5 text-xs font-bold text-[#ff4d6d]">लाइव स्टेज</span>
+              <h3 class="mt-2 text-lg font-bold text-white">महामुकाबला लाइव स्टेज शो — फुल प्रोग्राम</h3>
+              <p class="mt-1 text-xs text-slate-400">चन्देल स्टुडियो प्रेज़ेंट्स • प्रो मिक्सर ऑडियो</p>
+            </div>
+          </article>
+
+          <!-- Video 4 -->
+          <article class="video-card overflow-hidden rounded-2xl border border-white/10 bg-cosmic-card shadow-xl transition hover:border-brand-lime/50" data-category="lokgeet">
+            <div class="relative aspect-video w-full bg-black">
+              <iframe
+                class="absolute inset-0 h-full w-full"
+                src="https://www.youtube.com/embed/u7Uav8oqoFQ"                title="महरौनी मेला महोत्सव 2026 राई कार्यक्रम — मोए आ रए झकोरा नीद के | Chandel Studio"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-5">
+              <span class="inline-block rounded-full bg-brand-lime/15 px-3 py-0.5 text-xs font-bold text-brand-lime">बुंदेली लोकगीत</span>
+              <h3 class="mt-2 text-lg font-bold text-white">पारंपरिक बुंदेली फाग व लोकगीत संध्या</h3>
+              <p class="mt-1 text-xs text-slate-400">चन्देल स्टुडियो प्रेज़ेंट्स • स्पेशल एल्बम</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROFESSIONAL SERVICES SECTION -->
+    <section id="services" class="border-t border-white/10 bg-[#0c0e24]/60 px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="text-center">
+          <span class="inline-block rounded-full border border-brand-red/40 bg-brand-red/15 px-4 py-1 text-xs font-bold tracking-wider text-[#ff4d6d]">हमारी सेवाएं</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-black text-white">प्रोफेशनल <span class="text-brand-lime">स्टूडियो सेवाएं</span></h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Service 1 -->
+          <div class="rounded-2xl border border-white/10 bg-cosmic-card p-6 shadow-xl transition hover:-translate-y-1 hover:border-brand-lime/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red/20 text-[#ff4d6d]">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">लाइव स्टेज रिकॉर्डिंग</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              बुंदेली लोकगीत, राई नृत्य और सांस्कृतिक कार्यक्रमों की फुल HD / 4K मल्टी-कैमरा लाइव रिकॉर्डिंग और YouTube स्ट्रीमिंग।
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="rounded-2xl border border-white/10 bg-cosmic-card p-6 shadow-xl transition hover:-translate-y-1 hover:border-brand-lime/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-lime/15 text-brand-lime">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">ऑडियो मिक्सिंग</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              लाइव मिक्सर राउटिंग और स्टूडियो मास्टरिंग के ज़रिए एकदम साफ़, शोर-रहित वोकल्स और दमदार म्यूजिक क्वालिटी।
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="rounded-2xl border border-white/10 bg-cosmic-card p-6 shadow-xl transition hover:-translate-y-1 hover:border-brand-lime/50">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red/20 text-[#ff4d6d]">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white">वीडियो एडिटिंग</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+              सिनेमैटिक कट्स, कलर ग्रेडिंग, आकर्षक YouTube थंबनेल और सोशल मीडिया रील्स की प्रोफेशनल एडिटिंग।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHATSAPP BOOKING FORM -->
+    <section id="booking" class="px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <div class="mx-auto max-w-3xl">
+        <div class="rounded-3xl border border-white/10 bg-cosmic-card p-6 shadow-2xl sm:p-8">
+          <div class="text-center">
+            <span class="inline-block rounded-full border border-brand-lime/40 bg-brand-lime/10 px-4 py-1 text-xs font-bold tracking-wider text-brand-lime">संपर्क व बुकिंग</span>
+            <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white">WhatsApp पर <span class="text-brand-lime">कार्यक्रम बुक करें</span></h2>
+            <p class="mt-2 text-sm text-slate-300">नीचे जानकारी भरें और सीधे हमारे WhatsApp पर बुकिंग संदेश भेजें।</p>
+          </div>
+
+          <form id="booking-form" class="mt-8 space-y-5">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="b-name" class="mb-1.5 block text-xs font-bold text-slate-300">आपका नाम *</label>
+                <input
+                  id="b-name"
+                  type="text"
+                  required
+                  placeholder="जैसे: राजेश कुमार"
+                  class="w-full rounded-xl border border-white/15 bg-cosmic-bg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-brand-lime focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="b-phone" class="mb-1.5 block text-xs font-bold text-slate-300">मोबाइल नंबर *</label>
+                <input
+                  id="b-phone"
+                  type="tel"
+                  required
+                  placeholder="जैसे: 9876543210"
+                  class="w-full rounded-xl border border-white/15 bg-cosmic-bg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-brand-lime focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="b-service" class="mb-1.5 block text-xs font-bold text-slate-300">कार्यक्रम का प्रकार *</label>
+                <select
+                  id="b-service"
+                  class="w-full rounded-xl border border-white/15 bg-cosmic-bg px-4 py-3 text-sm text-white focus:border-brand-lime focus:outline-none"
+                >
+                  <option value="लाइव स्टेज रिकॉर्डिंग">लाइव स्टेज रिकॉर्डिंग</option>
+                  <option value="बुंदेली लोकगीत शूट">बुंदेली लोकगीत शूट</option>
+                  <option value="राई नृत्य प्रोग्राम">राई नृत्य प्रोग्राम</option>
+                  <option value="ऑडियो मिक्सिंग">ऑडियो मिक्सिंग</option>
+                  <option value="वीडियो एडिटिंग">वीडियो एडिटिंग</option>
+                </select>
+              </div>
+              <div>
+                <label for="b-date" class="mb-1.5 block text-xs font-bold text-slate-300">कार्यक्रम की तारीख</label>
+                <input
+                  id="b-date"
+                  type="date"
+                  class="w-full rounded-xl border border-white/15 bg-cosmic-bg px-4 py-3 text-sm text-white focus:border-brand-lime focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="b-place" class="mb-1.5 block text-xs font-bold text-slate-300">स्थान / गाँव व जिला *</label>
+              <input
+                id="b-place"
+                type="text"
+                required
+                placeholder="जैसे: मड़ावरा, ललितपुर"
+                class="w-full rounded-xl border border-white/15 bg-cosmic-bg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-brand-lime focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="b-msg" class="mb-1.5 block text-xs font-bold text-slate-300">अतिरिक्त विवरण</label>
+              <textarea
+                id="b-msg"
+                rows="3"
+                placeholder="कलाकार का नाम या प्रोग्राम से जुड़ी अन्य जानकारी..."
+                class="w-full rounded-xl border border-white/15 bg-cosmic-bg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-brand-lime focus:outline-none"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-xl bg-brand-lime py-3.5 text-base font-extrabold text-cosmic-bg shadow-lg shadow-brand-lime/25 transition hover:brightness-95"
+            >
+              WhatsApp पर बुकिंग भेजें →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. CLEAN FOOTER WITH EXACT CIRCULAR LOGO -->
+  <footer class="border-t border-white/10 bg-[#070816] px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+      <div class="flex items-center gap-3">
+        <img
+          src="1000333142.png"
+          alt="चन्देल स्टुडियो लोगो"
+          onerror="this.src='https://placehold.co/80x80/11132e/ccff00?text=CS'"
+          class="h-11 w-11 rounded-full object-contain logo-glow"
+        />
+        <div>
+          <p class="text-base font-extrabold">
+            <span class="text-[#ff2442]">चन्देल</span>
+            <span class="text-brand-lime">स्टुडियो</span>
+          </p>
+          <p class="text-xs text-slate-400">© 2026 चन्देल स्टुडियो (Chandel Studio)। सर्वाधिकार सुरक्षित।</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5 text-sm font-semibold text-slate-300">
+        <a href="#home" class="hover:text-brand-lime transition">मुख्य</a>
+        <a href="#videos" class="hover:text-brand-lime transition">वीडियो</a>
+        <a href="#services" class="hover:text-brand-lime transition">सेवाएं</a>
+        <a href="#booking" class="hover:text-brand-lime transition">बुकिंग</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // अपना असली WhatsApp नंबर यहाँ डालें (91 के साथ, बिना + या स्पेस के)
+    const STUDIO_WHATSAPP_NUMBER = '919876543210';
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden', !isHidden);
+      closeIcon.classList.toggle('hidden', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Interactive Video Category Filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const videoCards = document.querySelectorAll('.video-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+        videoCards.forEach((card) => {
+          const matches = selected === 'all' || card.getAttribute('data-category') === selected;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+
+    // WhatsApp Booking Form Submission
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('b-name').value.trim();
+      const phone = document.getElementById('b-phone').value.trim();
+      const service = document.getElementById('b-service').value;
+      const date = document.getElementById('b-date').value || 'अभी तय नहीं';
+      const place = document.getElementById('b-place').value.trim();
+      const msg = document.getElementById('b-msg').value.trim() || 'कोई अतिरिक्त विवरण नहीं';
+
+      const text =
+        `नमस्ते चन्देल स्टुडियो (Chandel Studio)!\n` +
+        `मुझे कार्यक्रम की बुकिंग करनी है:\n\n` +
+        `नाम: ${name}\n` +
+        `मोबाइल: ${phone}\n` +
+        `सेवा: ${service}\n` +
+        `तारीख: ${date}\n` +
+        `स्थान: ${place}\n` +
+        `विवरण: ${msg}`;
+
+      const whatsappUrl = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
